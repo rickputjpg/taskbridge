@@ -1,0 +1,62 @@
+{
+  "id": "nl.rickputter.taskbridge",
+  "version": "0.1.1",
+  "compatibility": ">=12.9.0",
+  "sdk": 3,
+  "runtime": "nodejs",
+  "platforms": [
+    "local"
+  ],
+  "name": {
+    "en": "Task Bridge",
+    "nl": "Task Bridge"
+  },
+  "description": {
+    "en": "Make everyday to-dos part of your smart home",
+    "nl": "Maak dagelijkse taken onderdeel van je slimme huis"
+  },
+  "category": "tools",
+  "brandColor": "#254E78",
+  "permissions": [],
+  "author": {
+    "name": "Rick Putter",
+    "email": "rickputter1991@gmail.com"
+  },
+  "homepage": "https://taskbridge.rputter.nl",
+  "support": "https://taskbridge.rputter.nl/support",
+  "tags": {
+    "en": [
+      "google tasks",
+      "tasks",
+      "to-do"
+    ],
+    "nl": [
+      "google tasks",
+      "taken",
+      "takenlijst"
+    ]
+  },
+  "images": {
+    "small": "/assets/images/store-small.png",
+    "large": "/assets/images/store-large.png",
+    "xlarge": "/assets/images/store-xlarge.png"
+  },
+  "api": {
+    "status": {
+      "method": "GET",
+      "path": "/status"
+    },
+    "connect": {
+      "method": "POST",
+      "path": "/connect"
+    },
+    "disconnect": {
+      "method": "POST",
+      "path": "/disconnect"
+    },
+    "sync": {
+      "method": "POST",
+      "path": "/sync"
+    }
+  }
+}

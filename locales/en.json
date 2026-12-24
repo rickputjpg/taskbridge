@@ -1,0 +1,39 @@
+{
+  "settings": {
+    "language": "en",
+    "account": "Google account",
+    "disclosure_before": "Connecting your account gives Task Bridge access to your Google tasks. Read the ",
+    "privacy": "privacy policy",
+    "disclosure_between": ". Need help? Visit ",
+    "support": "support",
+    "disclosure_after": ".",
+    "connect": "Connect Google account",
+    "login": "Open Google to grant access",
+    "refresh": "Synchronize now",
+    "disconnect": "Disconnect",
+    "unavailable": "Sign-in is not available in this app version yet.",
+    "pending": "Waiting for permission from Google…",
+    "connected": "Connected",
+    "disconnected": "Not connected",
+    "last_sync": "Last synchronization: ",
+    "no_sync": "Not synchronized yet",
+    "account_help": "Connect your own Google account and grant access to Google Tasks. You do not need your own Google Cloud project. Your connection and task data are stored on your Homey. Disconnect here to remove them from this app; you can also revoke access in your Google Account.",
+    "poll_help": "The first synchronization imports existing tasks without starting Flows. Afterwards, Homey checks for changes every minute. Changes between checks can be missed.",
+    "failed": "The operation failed. Check your connection and try again."
+  },
+  "errors": {
+    "revoked": "Google access expired or was revoked. Reconnect your account.",
+    "forbidden": "Google denied access. Reconnect your account and grant Google Tasks permission. If the problem continues, contact support.",
+    "rate_limit": "Google's request limit was reached. Wait a few minutes and try again.",
+    "request": "A Google request failed. Try again later. Contact support if this continues.",
+    "connection": "The connection or operation failed. Check your connection and try again.",
+    "pending": "Sign-in is already in progress. Disconnect or wait for it to expire.",
+    "timeout": "Google sign-in timed out. Try again.",
+    "incomplete": "Google sign-in was not completed. Try again and grant Google Tasks permission.",
+    "login_link": "The sign-in link could not be verified. Try connecting again.",
+    "selection": "Select a task from the selected task list.",
+    "ids": "A task list ID and task ID are required.",
+    "title": "Enter a task title.",
+    "not_connected": "Connect your Google account in the app settings first."
+  }
+}

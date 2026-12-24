@@ -1,0 +1,24 @@
+{
+  "title": {
+    "en": "List has open tasks",
+    "nl": "Lijst heeft openstaande taken"
+  },
+  "titleFormatted": {
+    "en": "[[list]] has open tasks",
+    "nl": "[[list]] heeft openstaande taken"
+  },
+  "args": [
+    {
+      "name": "list",
+      "type": "autocomplete",
+      "title": {
+        "en": "Task list",
+        "nl": "Takenlijst"
+      },
+      "placeholder": {
+        "en": "Select a list",
+        "nl": "Kies een lijst"
+      }
+    }
+  ]
+}

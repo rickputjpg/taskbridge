@@ -1,0 +1,9 @@
+{
+  "title": {"en":"Ensure a task is open","nl":"Taak klaarzetten zonder duplicaat"},
+  "titleFormatted": {"en":"Create or reopen [[title]] in [[list]]","nl":"Maak of heropen [[title]] in [[list]]"},
+  "hint": {"en":"Reuses a task with the exact same title, ignoring spaces at the start and end of your input. An open task stays open. Otherwise, reopens one completed match or creates a new task.","nl":"Hergebruikt een taak met exact dezelfde titel, zonder spaties aan het begin en einde van je invoer. Een open taak blijft open. Anders wordt één voltooide match heropend of een nieuwe taak aangemaakt."},
+  "args": [
+    {"name":"list","type":"autocomplete","title":{"en":"Task list","nl":"Takenlijst"}},
+    {"name":"title","type":"text","title":{"en":"Title","nl":"Titel"}}
+  ]
+}

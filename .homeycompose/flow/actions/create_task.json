@@ -1,0 +1,36 @@
+{
+  "title": {
+    "en": "Create a task",
+    "nl": "Taak aanmaken"
+  },
+  "titleFormatted": {
+    "en": "Create [[title]] in [[list]]",
+    "nl": "Maak [[title]] aan in [[list]]"
+  },
+  "args": [
+    {
+      "name": "list",
+      "type": "autocomplete",
+      "title": {
+        "en": "Task list",
+        "nl": "Takenlijst"
+      },
+      "placeholder": {
+        "en": "Select a list",
+        "nl": "Kies een lijst"
+      }
+    },
+    {
+      "name": "title",
+      "type": "text",
+      "title": {
+        "en": "Title",
+        "nl": "Titel"
+      },
+      "placeholder": {
+        "en": "Water the plants",
+        "nl": "Planten water geven"
+      }
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "title": {
+    "en": "Create a task with notes",
+    "nl": "Taak aanmaken met notities"
+  },
+  "titleFormatted": {
+    "en": "Create [[title]] in [[list]] with [[notes]]",
+    "nl": "Maak [[title]] aan in [[list]] met [[notes]]"
+  },
+  "args": [
+    {
+      "name": "list",
+      "type": "autocomplete",
+      "title": {
+        "en": "Task list",
+        "nl": "Takenlijst"
+      },
+      "placeholder": {
+        "en": "Select a list",
+        "nl": "Kies een lijst"
+      }
+    },
+    {
+      "name": "title",
+      "type": "text",
+      "title": {
+        "en": "Title",
+        "nl": "Titel"
+      },
+      "placeholder": {
+        "en": "Water the plants",
+        "nl": "Planten water geven"
+      }
+    },
+    {
+      "name": "notes",
+      "type": "text",
+      "title": {
+        "en": "Notes",
+        "nl": "Notities"
+      },
+      "placeholder": {
+        "en": "Optional notes or extra details",
+        "nl": "Notities of extra informatie"
+      }
+    }
+  ]
+}

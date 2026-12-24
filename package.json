@@ -1,0 +1,22 @@
+{
+  "name": "nl.rickputter.taskbridge",
+  "version": "0.1.1",
+  "private": true,
+  "description": "Google Tasks integration for Homey Pro",
+  "main": "app.js",
+  "scripts": {
+    "test": "node --test",
+    "validate": "homey app validate --level publish",
+    "release:check": "node scripts/check-release.cjs",
+    "release:prepare": "node scripts/prepare-release.cjs",
+    "release:package": "node scripts/package-release.cjs",
+    "homey:login": "homey login",
+    "homey:run": "homey app run --remote"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "devDependencies": {
+    "homey": "4.8.0"
+  }
+}

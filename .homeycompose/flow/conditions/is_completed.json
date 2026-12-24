@@ -1,0 +1,36 @@
+{
+  "title": {
+    "en": "Task is completed",
+    "nl": "Taak is voltooid"
+  },
+  "titleFormatted": {
+    "en": "[[task]] in [[list]] is completed",
+    "nl": "[[task]] in [[list]] is voltooid"
+  },
+  "args": [
+    {
+      "name": "list",
+      "type": "autocomplete",
+      "title": {
+        "en": "Task list",
+        "nl": "Takenlijst"
+      },
+      "placeholder": {
+        "en": "Select a list",
+        "nl": "Kies een lijst"
+      }
+    },
+    {
+      "name": "task",
+      "type": "autocomplete",
+      "title": {
+        "en": "Task",
+        "nl": "Taak"
+      },
+      "placeholder": {
+        "en": "Select a task",
+        "nl": "Kies een taak"
+      }
+    }
+  ]
+}

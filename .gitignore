@@ -1,0 +1,13 @@
+env.json
+node_modules/
+.homeybuild/
+*.zip
+demo/
+client_secret*.json
+.env*
+release/
+backups/
+*.tgz
+*.tar.gz
+Thumbs.db
+Desktop.ini

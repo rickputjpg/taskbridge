@@ -1,0 +1,89 @@
+{
+  "title": {
+    "en": "A task is completed",
+    "nl": "Een taak is voltooid"
+  },
+  "titleFormatted": {
+    "en": "A task is completed in [[list]]",
+    "nl": "Een taak is voltooid in [[list]]"
+  },
+  "args": [
+    {
+      "name": "list",
+      "type": "autocomplete",
+      "title": {
+        "en": "Task list",
+        "nl": "Takenlijst"
+      },
+      "placeholder": {
+        "en": "Select a list",
+        "nl": "Kies een lijst"
+      }
+    }
+  ],
+  "tokens": [
+    {
+      "name": "list_id",
+      "type": "string",
+      "title": {
+        "en": "List ID",
+        "nl": "Lijst-ID"
+      },
+      "example": "example-list-id"
+    },
+    {
+      "name": "list_title",
+      "type": "string",
+      "title": {
+        "en": "List name",
+        "nl": "Naam takenlijst"
+      },
+      "example": "Homey Test"
+    },
+    {
+      "name": "task_id",
+      "type": "string",
+      "title": {
+        "en": "Task ID",
+        "nl": "Taak-ID"
+      },
+      "example": "example-task-id"
+    },
+    {
+      "name": "task_title",
+      "type": "string",
+      "title": {
+        "en": "Task title",
+        "nl": "Taaktitel"
+      },
+      "example": "Planten water geven"
+    },
+    {
+      "name": "notes",
+      "type": "string",
+      "title": {
+        "en": "Notes",
+        "nl": "Notities"
+      },
+      "example": "Ook de plant in de keuken"
+    },
+    {
+      "name": "due",
+      "type": "string",
+      "title": {
+        "en": "Due date",
+        "nl": "Einddatum"
+      },
+      "example": "2026-12-25T00:00:00.000Z"
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "title": {
+        "en": "Status",
+        "nl": "Status"
+      },
+      "example": "needsAction"
+    }
+  ]
+}

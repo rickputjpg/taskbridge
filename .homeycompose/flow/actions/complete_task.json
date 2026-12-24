@@ -1,0 +1,36 @@
+{
+  "title": {
+    "en": "Complete a task",
+    "nl": "Taak afvinken"
+  },
+  "titleFormatted": {
+    "en": "Complete [[task]] in [[list]]",
+    "nl": "Vink [[task]] af in [[list]]"
+  },
+  "args": [
+    {
+      "name": "list",
+      "type": "autocomplete",
+      "title": {
+        "en": "Task list",
+        "nl": "Takenlijst"
+      },
+      "placeholder": {
+        "en": "Select a list",
+        "nl": "Kies een lijst"
+      }
+    },
+    {
+      "name": "task",
+      "type": "autocomplete",
+      "title": {
+        "en": "Task",
+        "nl": "Taak"
+      },
+      "placeholder": {
+        "en": "Select a task",
+        "nl": "Kies een taak"
+      }
+    }
+  ]
+}

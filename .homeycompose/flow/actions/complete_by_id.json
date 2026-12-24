@@ -1,0 +1,28 @@
+{
+  "title": {
+    "en": "Complete task by ID",
+    "nl": "Taak afvinken via ID"
+  },
+  "titleFormatted": {
+    "en": "Complete task [[task_id]] in list [[list_id]]",
+    "nl": "Vink taak [[task_id]] af in lijst [[list_id]]"
+  },
+  "args": [
+    {
+      "type": "text",
+      "name": "list_id",
+      "title": {
+        "en": "List ID",
+        "nl": "Lijst-ID"
+      }
+    },
+    {
+      "type": "text",
+      "name": "task_id",
+      "title": {
+        "en": "Task ID",
+        "nl": "Taak-ID"
+      }
+    }
+  ]
+}

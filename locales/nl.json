@@ -1,0 +1,39 @@
+{
+  "settings": {
+    "language": "nl",
+    "account": "Google-account",
+    "disclosure_before": "Door je account te koppelen geef je Task Bridge toegang tot je Google-taken. Lees de ",
+    "privacy": "privacyverklaring",
+    "disclosure_between": ". Hulp nodig? Bekijk ",
+    "support": "support",
+    "disclosure_after": ".",
+    "connect": "Google-account koppelen",
+    "login": "Open Google om toegang te geven",
+    "refresh": "Nu synchroniseren",
+    "disconnect": "Verbinding verbreken",
+    "unavailable": "Aanmelden is nog niet beschikbaar in deze appversie.",
+    "pending": "Wacht op toestemming bij Google…",
+    "connected": "Verbonden",
+    "disconnected": "Niet verbonden",
+    "last_sync": "Laatste synchronisatie: ",
+    "no_sync": "Nog niet gesynchroniseerd",
+    "account_help": "Koppel je eigen Google-account en geef toegang tot Google Tasks. Je hebt geen eigen Google Cloud-project nodig. Je verbinding en taakgegevens worden op je Homey opgeslagen. Verbreek hier de verbinding om ze uit deze app te wissen; je kunt de toegang ook intrekken in je Google-account.",
+    "poll_help": "De eerste synchronisatie leest bestaande taken in zonder Flows te starten. Daarna controleert Homey iedere minuut op wijzigingen. Veranderingen tussen controles kunnen worden gemist.",
+    "failed": "De handeling is mislukt. Controleer je verbinding en probeer het opnieuw."
+  },
+  "errors": {
+    "revoked": "De Google-toegang is verlopen of ingetrokken. Koppel je account opnieuw.",
+    "forbidden": "Google heeft toegang geweigerd. Koppel je account opnieuw en geef toegang tot Google Tasks. Blijft dit gebeuren, neem dan contact op met support.",
+    "rate_limit": "De aanvraaglimiet van Google is bereikt. Wacht enkele minuten en probeer het opnieuw.",
+    "request": "Een Google-aanvraag is mislukt. Probeer het later opnieuw. Neem contact op met support als dit blijft gebeuren.",
+    "connection": "De verbinding of handeling is mislukt. Controleer je verbinding en probeer het opnieuw.",
+    "pending": "Er loopt al een aanmelding. Verbreek de verbinding of wacht tot de aanmelding verloopt.",
+    "timeout": "De Google-aanmelding is verlopen. Probeer het opnieuw.",
+    "incomplete": "De Google-aanmelding is niet afgerond. Probeer het opnieuw en geef toegang tot Google Tasks.",
+    "login_link": "De inloglink kon niet worden gecontroleerd. Probeer je account opnieuw te koppelen.",
+    "selection": "Kies een taak uit de geselecteerde takenlijst.",
+    "ids": "Een takenlijst-ID en taak-ID zijn vereist.",
+    "title": "Vul een taaktitel in.",
+    "not_connected": "Koppel eerst je Google-account in de appinstellingen."
+  }
+}

@@ -1,0 +1,752 @@
+{
+  "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
+  "id": "nl.rickputter.taskbridge",
+  "version": "0.1.1",
+  "compatibility": ">=12.9.0",
+  "sdk": 3,
+  "runtime": "nodejs",
+  "platforms": [
+    "local"
+  ],
+  "name": {
+    "en": "Task Bridge",
+    "nl": "Task Bridge"
+  },
+  "description": {
+    "en": "Make everyday to-dos part of your smart home",
+    "nl": "Maak dagelijkse taken onderdeel van je slimme huis"
+  },
+  "category": "tools",
+  "brandColor": "#254E78",
+  "permissions": [],
+  "author": {
+    "name": "Rick Putter",
+    "email": "rickputter1991@gmail.com"
+  },
+  "homepage": "https://taskbridge.rputter.nl",
+  "support": "https://taskbridge.rputter.nl/support",
+  "tags": {
+    "en": [
+      "google tasks",
+      "tasks",
+      "to-do"
+    ],
+    "nl": [
+      "google tasks",
+      "taken",
+      "takenlijst"
+    ]
+  },
+  "images": {
+    "small": "/assets/images/store-small.png",
+    "large": "/assets/images/store-large.png",
+    "xlarge": "/assets/images/store-xlarge.png"
+  },
+  "api": {
+    "status": {
+      "method": "GET",
+      "path": "/status"
+    },
+    "connect": {
+      "method": "POST",
+      "path": "/connect"
+    },
+    "disconnect": {
+      "method": "POST",
+      "path": "/disconnect"
+    },
+    "sync": {
+      "method": "POST",
+      "path": "/sync"
+    }
+  },
+  "flow": {
+    "triggers": [
+      {
+        "title": {
+          "en": "A task is completed",
+          "nl": "Een taak is voltooid"
+        },
+        "titleFormatted": {
+          "en": "A task is completed in [[list]]",
+          "nl": "Een taak is voltooid in [[list]]"
+        },
+        "args": [
+          {
+            "name": "list",
+            "type": "autocomplete",
+            "title": {
+              "en": "Task list",
+              "nl": "Takenlijst"
+            },
+            "placeholder": {
+              "en": "Select a list",
+              "nl": "Kies een lijst"
+            }
+          }
+        ],
+        "tokens": [
+          {
+            "name": "list_id",
+            "type": "string",
+            "title": {
+              "en": "List ID",
+              "nl": "Lijst-ID"
+            },
+            "example": "example-list-id"
+          },
+          {
+            "name": "list_title",
+            "type": "string",
+            "title": {
+              "en": "List name",
+              "nl": "Naam takenlijst"
+            },
+            "example": "Homey Test"
+          },
+          {
+            "name": "task_id",
+            "type": "string",
+            "title": {
+              "en": "Task ID",
+              "nl": "Taak-ID"
+            },
+            "example": "example-task-id"
+          },
+          {
+            "name": "task_title",
+            "type": "string",
+            "title": {
+              "en": "Task title",
+              "nl": "Taaktitel"
+            },
+            "example": "Planten water geven"
+          },
+          {
+            "name": "notes",
+            "type": "string",
+            "title": {
+              "en": "Notes",
+              "nl": "Notities"
+            },
+            "example": "Ook de plant in de keuken"
+          },
+          {
+            "name": "due",
+            "type": "string",
+            "title": {
+              "en": "Due date",
+              "nl": "Einddatum"
+            },
+            "example": "2026-12-25T00:00:00.000Z"
+          },
+          {
+            "name": "status",
+            "type": "string",
+            "title": {
+              "en": "Status",
+              "nl": "Status"
+            },
+            "example": "needsAction"
+          }
+        ],
+        "id": "task_completed"
+      },
+      {
+        "title": {
+          "en": "A task is created",
+          "nl": "Een taak is aangemaakt"
+        },
+        "titleFormatted": {
+          "en": "A task is created in [[list]]",
+          "nl": "Een taak is aangemaakt in [[list]]"
+        },
+        "args": [
+          {
+            "name": "list",
+            "type": "autocomplete",
+            "title": {
+              "en": "Task list",
+              "nl": "Takenlijst"
+            },
+            "placeholder": {
+              "en": "Select a list",
+              "nl": "Kies een lijst"
+            }
+          }
+        ],
+        "tokens": [
+          {
+            "name": "list_id",
+            "type": "string",
+            "title": {
+              "en": "List ID",
+              "nl": "Lijst-ID"
+            },
+            "example": "example-list-id"
+          },
+          {
+            "name": "list_title",
+            "type": "string",
+            "title": {
+              "en": "List name",
+              "nl": "Naam takenlijst"
+            },
+            "example": "Homey Test"
+          },
+          {
+            "name": "task_id",
+            "type": "string",
+            "title": {
+              "en": "Task ID",
+              "nl": "Taak-ID"
+            },
+            "example": "example-task-id"
+          },
+          {
+            "name": "task_title",
+            "type": "string",
+            "title": {
+              "en": "Task title",
+              "nl": "Taaktitel"
+            },
+            "example": "Planten water geven"
+          },
+          {
+            "name": "notes",
+            "type": "string",
+            "title": {
+              "en": "Notes",
+              "nl": "Notities"
+            },
+            "example": "Ook de plant in de keuken"
+          },
+          {
+            "name": "due",
+            "type": "string",
+            "title": {
+              "en": "Due date",
+              "nl": "Einddatum"
+            },
+            "example": "2026-12-25T00:00:00.000Z"
+          },
+          {
+            "name": "status",
+            "type": "string",
+            "title": {
+              "en": "Status",
+              "nl": "Status"
+            },
+            "example": "needsAction"
+          }
+        ],
+        "id": "task_created"
+      },
+      {
+        "title": {
+          "en": "A task is reopened",
+          "nl": "Een taak is heropend"
+        },
+        "titleFormatted": {
+          "en": "A task is reopened in [[list]]",
+          "nl": "Een taak is heropend in [[list]]"
+        },
+        "args": [
+          {
+            "name": "list",
+            "type": "autocomplete",
+            "title": {
+              "en": "Task list",
+              "nl": "Takenlijst"
+            },
+            "placeholder": {
+              "en": "Select a list",
+              "nl": "Kies een lijst"
+            }
+          }
+        ],
+        "tokens": [
+          {
+            "name": "list_id",
+            "type": "string",
+            "title": {
+              "en": "List ID",
+              "nl": "Lijst-ID"
+            },
+            "example": "example-list-id"
+          },
+          {
+            "name": "list_title",
+            "type": "string",
+            "title": {
+              "en": "List name",
+              "nl": "Naam takenlijst"
+            },
+            "example": "Homey Test"
+          },
+          {
+            "name": "task_id",
+            "type": "string",
+            "title": {
+              "en": "Task ID",
+              "nl": "Taak-ID"
+            },
+            "example": "example-task-id"
+          },
+          {
+            "name": "task_title",
+            "type": "string",
+            "title": {
+              "en": "Task title",
+              "nl": "Taaktitel"
+            },
+            "example": "Planten water geven"
+          },
+          {
+            "name": "notes",
+            "type": "string",
+            "title": {
+              "en": "Notes",
+              "nl": "Notities"
+            },
+            "example": "Ook de plant in de keuken"
+          },
+          {
+            "name": "due",
+            "type": "string",
+            "title": {
+              "en": "Due date",
+              "nl": "Einddatum"
+            },
+            "example": "2026-12-25T00:00:00.000Z"
+          },
+          {
+            "name": "status",
+            "type": "string",
+            "title": {
+              "en": "Status",
+              "nl": "Status"
+            },
+            "example": "needsAction"
+          }
+        ],
+        "id": "task_reopened"
+      },
+      {
+        "title": {
+          "en": "A task is edited",
+          "nl": "Een taak is gewijzigd"
+        },
+        "titleFormatted": {
+          "en": "A task is edited in [[list]]",
+          "nl": "Een taak is gewijzigd in [[list]]"
+        },
+        "args": [
+          {
+            "name": "list",
+            "type": "autocomplete",
+            "title": {
+              "en": "Task list",
+              "nl": "Takenlijst"
+            },
+            "placeholder": {
+              "en": "Select a list",
+              "nl": "Kies een lijst"
+            }
+          }
+        ],
+        "tokens": [
+          {
+            "name": "list_id",
+            "type": "string",
+            "title": {
+              "en": "List ID",
+              "nl": "Lijst-ID"
+            },
+            "example": "example-list-id"
+          },
+          {
+            "name": "list_title",
+            "type": "string",
+            "title": {
+              "en": "List name",
+              "nl": "Naam takenlijst"
+            },
+            "example": "Homey Test"
+          },
+          {
+            "name": "task_id",
+            "type": "string",
+            "title": {
+              "en": "Task ID",
+              "nl": "Taak-ID"
+            },
+            "example": "example-task-id"
+          },
+          {
+            "name": "task_title",
+            "type": "string",
+            "title": {
+              "en": "Task title",
+              "nl": "Taaktitel"
+            },
+            "example": "Planten water geven"
+          },
+          {
+            "name": "notes",
+            "type": "string",
+            "title": {
+              "en": "Notes",
+              "nl": "Notities"
+            },
+            "example": "Ook de plant in de keuken"
+          },
+          {
+            "name": "due",
+            "type": "string",
+            "title": {
+              "en": "Due date",
+              "nl": "Einddatum"
+            },
+            "example": "2026-12-25T00:00:00.000Z"
+          },
+          {
+            "name": "status",
+            "type": "string",
+            "title": {
+              "en": "Status",
+              "nl": "Status"
+            },
+            "example": "needsAction"
+          }
+        ],
+        "id": "task_updated"
+      }
+    ],
+    "conditions": [
+      {
+        "title": {
+          "en": "List has open tasks",
+          "nl": "Lijst heeft openstaande taken"
+        },
+        "titleFormatted": {
+          "en": "[[list]] has open tasks",
+          "nl": "[[list]] heeft openstaande taken"
+        },
+        "args": [
+          {
+            "name": "list",
+            "type": "autocomplete",
+            "title": {
+              "en": "Task list",
+              "nl": "Takenlijst"
+            },
+            "placeholder": {
+              "en": "Select a list",
+              "nl": "Kies een lijst"
+            }
+          }
+        ],
+        "id": "has_open"
+      },
+      {
+        "title": {
+          "en": "Task is completed",
+          "nl": "Taak is voltooid"
+        },
+        "titleFormatted": {
+          "en": "[[task]] in [[list]] is completed",
+          "nl": "[[task]] in [[list]] is voltooid"
+        },
+        "args": [
+          {
+            "name": "list",
+            "type": "autocomplete",
+            "title": {
+              "en": "Task list",
+              "nl": "Takenlijst"
+            },
+            "placeholder": {
+              "en": "Select a list",
+              "nl": "Kies een lijst"
+            }
+          },
+          {
+            "name": "task",
+            "type": "autocomplete",
+            "title": {
+              "en": "Task",
+              "nl": "Taak"
+            },
+            "placeholder": {
+              "en": "Select a task",
+              "nl": "Kies een taak"
+            }
+          }
+        ],
+        "id": "is_completed"
+      }
+    ],
+    "actions": [
+      {
+        "title": {
+          "en": "Complete task by ID",
+          "nl": "Taak afvinken via ID"
+        },
+        "titleFormatted": {
+          "en": "Complete task [[task_id]] in list [[list_id]]",
+          "nl": "Vink taak [[task_id]] af in lijst [[list_id]]"
+        },
+        "args": [
+          {
+            "type": "text",
+            "name": "list_id",
+            "title": {
+              "en": "List ID",
+              "nl": "Lijst-ID"
+            }
+          },
+          {
+            "type": "text",
+            "name": "task_id",
+            "title": {
+              "en": "Task ID",
+              "nl": "Taak-ID"
+            }
+          }
+        ],
+        "id": "complete_by_id"
+      },
+      {
+        "title": {
+          "en": "Complete a task",
+          "nl": "Taak afvinken"
+        },
+        "titleFormatted": {
+          "en": "Complete [[task]] in [[list]]",
+          "nl": "Vink [[task]] af in [[list]]"
+        },
+        "args": [
+          {
+            "name": "list",
+            "type": "autocomplete",
+            "title": {
+              "en": "Task list",
+              "nl": "Takenlijst"
+            },
+            "placeholder": {
+              "en": "Select a list",
+              "nl": "Kies een lijst"
+            }
+          },
+          {
+            "name": "task",
+            "type": "autocomplete",
+            "title": {
+              "en": "Task",
+              "nl": "Taak"
+            },
+            "placeholder": {
+              "en": "Select a task",
+              "nl": "Kies een taak"
+            }
+          }
+        ],
+        "id": "complete_task"
+      },
+      {
+        "title": {
+          "en": "Create a task",
+          "nl": "Taak aanmaken"
+        },
+        "titleFormatted": {
+          "en": "Create [[title]] in [[list]]",
+          "nl": "Maak [[title]] aan in [[list]]"
+        },
+        "args": [
+          {
+            "name": "list",
+            "type": "autocomplete",
+            "title": {
+              "en": "Task list",
+              "nl": "Takenlijst"
+            },
+            "placeholder": {
+              "en": "Select a list",
+              "nl": "Kies een lijst"
+            }
+          },
+          {
+            "name": "title",
+            "type": "text",
+            "title": {
+              "en": "Title",
+              "nl": "Titel"
+            },
+            "placeholder": {
+              "en": "Water the plants",
+              "nl": "Planten water geven"
+            }
+          }
+        ],
+        "id": "create_task"
+      },
+      {
+        "title": {
+          "en": "Create a task with notes",
+          "nl": "Taak aanmaken met notities"
+        },
+        "titleFormatted": {
+          "en": "Create [[title]] in [[list]] with [[notes]]",
+          "nl": "Maak [[title]] aan in [[list]] met [[notes]]"
+        },
+        "args": [
+          {
+            "name": "list",
+            "type": "autocomplete",
+            "title": {
+              "en": "Task list",
+              "nl": "Takenlijst"
+            },
+            "placeholder": {
+              "en": "Select a list",
+              "nl": "Kies een lijst"
+            }
+          },
+          {
+            "name": "title",
+            "type": "text",
+            "title": {
+              "en": "Title",
+              "nl": "Titel"
+            },
+            "placeholder": {
+              "en": "Water the plants",
+              "nl": "Planten water geven"
+            }
+          },
+          {
+            "name": "notes",
+            "type": "text",
+            "title": {
+              "en": "Notes",
+              "nl": "Notities"
+            },
+            "placeholder": {
+              "en": "Optional notes or extra details",
+              "nl": "Notities of extra informatie"
+            }
+          }
+        ],
+        "id": "create_task_notes"
+      },
+      {
+        "title": {
+          "en": "Delete a task",
+          "nl": "Taak verwijderen"
+        },
+        "titleFormatted": {
+          "en": "Delete [[task]] from [[list]]",
+          "nl": "Verwijder [[task]] uit [[list]]"
+        },
+        "args": [
+          {
+            "name": "list",
+            "type": "autocomplete",
+            "title": {
+              "en": "Task list",
+              "nl": "Takenlijst"
+            },
+            "placeholder": {
+              "en": "Select a list",
+              "nl": "Kies een lijst"
+            }
+          },
+          {
+            "name": "task",
+            "type": "autocomplete",
+            "title": {
+              "en": "Task",
+              "nl": "Taak"
+            },
+            "placeholder": {
+              "en": "Select a task",
+              "nl": "Kies een taak"
+            }
+          }
+        ],
+        "id": "delete_task"
+      },
+      {
+        "title": {
+          "en": "Ensure a task is open",
+          "nl": "Taak klaarzetten zonder duplicaat"
+        },
+        "titleFormatted": {
+          "en": "Create or reopen [[title]] in [[list]]",
+          "nl": "Maak of heropen [[title]] in [[list]]"
+        },
+        "hint": {
+          "en": "Reuses a task with the exact same title, ignoring spaces at the start and end of your input. An open task stays open. Otherwise, reopens one completed match or creates a new task.",
+          "nl": "Hergebruikt een taak met exact dezelfde titel, zonder spaties aan het begin en einde van je invoer. Een open taak blijft open. Anders wordt één voltooide match heropend of een nieuwe taak aangemaakt."
+        },
+        "args": [
+          {
+            "name": "list",
+            "type": "autocomplete",
+            "title": {
+              "en": "Task list",
+              "nl": "Takenlijst"
+            }
+          },
+          {
+            "name": "title",
+            "type": "text",
+            "title": {
+              "en": "Title",
+              "nl": "Titel"
+            }
+          }
+        ],
+        "id": "ensure_open"
+      },
+      {
+        "title": {
+          "en": "Reopen a task",
+          "nl": "Taak heropenen"
+        },
+        "titleFormatted": {
+          "en": "Reopen [[task]] in [[list]]",
+          "nl": "Heropen [[task]] in [[list]]"
+        },
+        "args": [
+          {
+            "name": "list",
+            "type": "autocomplete",
+            "title": {
+              "en": "Task list",
+              "nl": "Takenlijst"
+            },
+            "placeholder": {
+              "en": "Select a list",
+              "nl": "Kies een lijst"
+            }
+          },
+          {
+            "name": "task",
+            "type": "autocomplete",
+            "title": {
+              "en": "Task",
+              "nl": "Taak"
+            },
+            "placeholder": {
+              "en": "Select a task",
+              "nl": "Kies een taak"
+            }
+          }
+        ],
+        "id": "reopen_task"
+      }
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Task Bridge</title><script src="/homey.js" data-origin="settings"></script></head>
+<body>
+<header class="homey-header"><h1 class="homey-title">Task Bridge</h1><p class="homey-subtitle">Google Tasks · Homey</p></header>
+<fieldset class="homey-form-fieldset"><legend class="homey-form-legend" id="account">Google account</legend>
+<p><span id="disclosure-before"></span><a id="privacy" href="https://taskbridge.rputter.nl/privacy" target="_blank" rel="noopener noreferrer">Privacy policy</a><span id="disclosure-between"></span><a id="support" href="https://taskbridge.rputter.nl/support" target="_blank" rel="noopener noreferrer">Support</a><span id="disclosure-after"></span></p>
+<p id="status" role="status">…</p><p id="sync"></p><p id="error" role="alert"></p>
+<button class="homey-button-primary-full" id="connect" disabled>Connect Google account</button>
+<p><a id="login" target="_blank" rel="noopener noreferrer" hidden>Open Google to grant access</a></p>
+<button class="homey-button-secondary-full" id="refresh" disabled>Synchronize now</button>
+<button class="homey-button-secondary-full" id="disconnect" disabled>Disconnect</button>
+</fieldset><p id="account-help"></p><p id="poll-help"></p>
+<script>
+function onHomeyReady(Homey) {
+  const el=id=>document.getElementById(id);
+  const t=key=>Homey.__('settings.'+key);
+  for(const id of ['account','privacy','support','connect','login','refresh','disconnect','disclosure-before','disclosure-between','disclosure-after','account-help','poll-help'])el(id).textContent=t(id.replaceAll('-','_'));
+  document.documentElement.lang=t('language');
+  const api=(method,path)=>new Promise((resolve,reject)=>Homey.api(method,path,{},(err,result)=>err?reject(err):resolve(result)));
+  let busy=false;
+  async function render(){
+    const s=await api('GET','/status');
+    el('status').textContent=t(!s.configured?'unavailable':s.pending?'pending':s.connected?'connected':'disconnected');
+    el('sync').textContent=s.lastSync?t('last_sync')+new Date(s.lastSync).toLocaleString(document.documentElement.lang):t('no_sync');
+    el('error').textContent=s.error||'';
+    el('connect').disabled=busy||!s.configured||s.pending;
+    el('refresh').disabled=busy||!s.connected||s.pending;
+    el('disconnect').disabled=busy||(!s.connected&&!s.pending);
+    if(!s.pending){el('login').hidden=true;el('login').removeAttribute('href');}
+  }
+  async function run(fn){busy=true;for(const id of ['connect','refresh','disconnect'])el(id).disabled=true;
+    let failure;
+    try{await fn();}catch(e){failure=e.message||t('failed');}
+    finally{busy=false;await render().catch(()=>{});if(failure)el('error').textContent=failure;}
+  }
+  el('connect').onclick=()=>run(async()=>{const {url}=await api('POST','/connect'); const trusted=new URL(url);if(trusted.origin!=='https://callback.athom.com'||trusted.username||trusted.password)throw Error(Homey.__('errors.login_link'));el('login').href=url;el('login').hidden=false;});
+  el('refresh').onclick=()=>run(()=>api('POST','/sync'));
+  el('disconnect').onclick=()=>run(()=>api('POST','/disconnect'));
+  Homey.ready();render().catch(e=>{el('error').textContent=e.message||String(e);});
+  setInterval(()=>{if(!busy)render().catch(()=>{});},3000);
+}
+</script></body></html>
