@@ -54,4 +54,4 @@ Zie docs/RELEASE-CHECKLIST.md voor blokkades en acceptatietests en docs/ATHOM-RE
 - Homey-richtlijnen: https://apps.developer.homey.app/app-store/guidelines
 - Google Tasks API: https://developers.google.com/workspace/tasks/reference/rest
 
-De broncode is nog niet openbaar gepubliceerd. Er is geen opensourcelicentie gekozen; publiceer de repository niet als onderdeel van de winkelvoorbereiding.
+Het project staat in de privérepository https://github.com/rickputjpg/taskbridge voor ontwikkeling op desktop en laptop. De broncode is niet openbaar gepubliceerd en er is geen opensourcelicentie gekozen. Maak de repository niet openbaar als onderdeel van de winkelvoorbereiding.
