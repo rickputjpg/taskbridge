@@ -8,6 +8,10 @@ Open de instellingen van Task Bridge, koppel je Google-account en geef toegang t
 
 De app biedt 4 triggers, 2 voorwaarden en 7 acties. Taken kunnen worden aangemaakt, voltooid, heropend en verwijderd. De actie ‘Taak klaarzetten zonder duplicaat’ laat een open taak met dezelfde titel staan, heropent anders één voltooide match, of maakt een taak aan. Spaties aan het begin en einde van de ingevoerde titel worden verwijderd; de verdere vergelijking is exact en hoofdlettergevoelig. Bestaande dubbele taken worden niet samengevoegd.
 
+## Voorbeeldflows
+
+Zie [zes voorbeeldflows](docs/VOORBEELDFLOWS.md) om dagelijkse taken en afvaltaken klaar te zetten, via Homey aan openstaande taken te herinneren en op taakwijzigingen of een lage batterij te reageren. Elk voorbeeld bevat de Als-, En- en Dan-kaarten met concrete invulling.
+
 ## Grenzen
 
 - Eén Google-account per installatie, meerdere takenlijsten; alleen Homey Pro, geen Homey Cloud of dashboardwidget.
