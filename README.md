@@ -14,6 +14,7 @@ De app biedt 4 triggers, 2 voorwaarden en 7 acties. Taken kunnen worden aangemaa
 - Controle ongeveer iedere minuut, geen realtime push. Veranderingen tussen controles kunnen worden gemist. Verwijderingen zijn geen Flow-trigger.
 - De eerste geslaagde synchronisatie importeert bestaande taken zonder Flows te starten. Een mislukte scan vervangt de vorige momentopname niet.
 - Acties die zelf taken wijzigen kunnen bij de volgende controle ook triggers veroorzaken. Voorkom ongewenste lussen in je Flows.
+- Een herinnering met een tijdstip in Google Tasks instellen of uitlezen via een Flow is niet mogelijk. De Google Tasks-API bewaart bij `due` alleen de datum en verwijdert het tijdgedeelte. Een Flow kan wel op een gekozen tijdstip een taak klaarzetten of via Homey een pushmelding sturen; dit stelt geen Google Tasks-herinnering in. Zie de [officiële API-documentatie](https://developers.google.com/workspace/tasks/reference/rest/v1/tasks#Task).
 - Een datumtag bevat alleen de datum. Herhalende taken en wijzigingen die uitsluitend in de Google-interface bestaan worden niet als aparte functies beheerd.
 - Tokens en een momentopname van taken staan in Homey-appinstellingen. Ontkoppelen wist die lokale appgegevens, maar niet kopieën in Flows of back-ups. Google-toestemming kan afzonderlijk worden ingetrokken in het Google-account.
 - Na vastgestelde ingetrokken Google-toegang toont de app dat opnieuw koppelen nodig is, ook na een herstart. Ze stopt dan met herhaalde mislukte aanvragen. Opnieuw koppelen of de lokale verbinding wissen blijft beschikbaar.
