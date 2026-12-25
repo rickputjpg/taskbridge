@@ -1,6 +1,6 @@
 {
   "id": "nl.rickputter.taskbridge",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "compatibility": ">=12.9.0",
   "sdk": 3,
   "runtime": "nodejs",
@@ -12,11 +12,11 @@
     "nl": "Task Bridge"
   },
   "description": {
-    "en": "Make everyday to-dos part of your smart home",
-    "nl": "Maak dagelijkse taken onderdeel van je slimme huis"
+    "en": "Your smart routines, connected to Google Tasks",
+    "nl": "Je slimme routines, verbonden met Google Tasks"
   },
   "category": "tools",
-  "brandColor": "#254E78",
+  "brandColor": "#2563EB",
   "permissions": [],
   "author": {
     "name": "Rick Putter",

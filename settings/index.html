@@ -1,28 +1,37 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Task Bridge</title><script src="/homey.js" data-origin="settings"></script></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>Task Bridge</title><link rel="stylesheet" href="style.css"><script src="/homey.js" data-origin="settings"></script></head>
 <body>
-<header class="homey-header"><h1 class="homey-title">Task Bridge</h1><p class="homey-subtitle">Google Tasks · Homey</p></header>
-<fieldset class="homey-form-fieldset"><legend class="homey-form-legend" id="account">Google account</legend>
-<p><span id="disclosure-before"></span><a id="privacy" href="https://taskbridge.rputter.nl/privacy" target="_blank" rel="noopener noreferrer">Privacy policy</a><span id="disclosure-between"></span><a id="support" href="https://taskbridge.rputter.nl/support" target="_blank" rel="noopener noreferrer">Support</a><span id="disclosure-after"></span></p>
-<p id="status" role="status">…</p><p id="sync"></p><p id="error" role="alert"></p>
-<button class="homey-button-primary-full" id="connect" disabled>Connect Google account</button>
-<p><a id="login" target="_blank" rel="noopener noreferrer" hidden>Open Google to grant access</a></p>
-<button class="homey-button-secondary-full" id="refresh" disabled>Synchronize now</button>
-<button class="homey-button-secondary-full" id="disconnect" disabled>Disconnect</button>
-</fieldset><p id="account-help"></p><p id="poll-help"></p>
+<main class="tb-app" id="app" data-state="disconnected">
+<header class="tb-header"><div class="tb-wordmark"><svg class="tb-mark" aria-hidden="true" viewBox="0 0 960 960"><g fill="none" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"><path d="M80 400h800M160 400v460M800 400v460M160 800c0-160 140-260 320-260s320 100 320 260" stroke="currentColor"/><path d="m340 200 100 100L660 80" stroke="#14b8a6"/></g></svg><h1>Task <span>Bridge</span></h1></div><span class="tb-product"><img src="google-tasks.svg" width="20" height="20" alt=""><span id="product-label">for Google Tasks</span></span></header>
+<section class="tb-hero" aria-labelledby="hero-title"><p class="tb-eyebrow" id="eyebrow">A small bridge. A simpler day.</p><h2 id="hero-title">Your home and your tasks.<br>Connected.</h2><p class="tb-lead" id="hero-description">Bring your smart home routines to Google Tasks, where you keep track of what matters.</p>
+<div class="tb-route" aria-label="Homey → Google Tasks"><div class="tb-endpoint"><span class="tb-endpoint-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7M5 9v12h14V9M9 21v-7h6v7"/></svg></span><span id="home-label">Your smart home</span></div><div class="tb-route-link" aria-hidden="true"><span></span><svg viewBox="0 0 960 960"><g fill="none" stroke="currentColor" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"><path d="M80 400h800M160 400v460M800 400v460M160 800c0-160 140-260 320-260s320 100 320 260m-460-600 100 100L660 80"/></g></svg><span></span></div><div class="tb-endpoint"><span class="tb-endpoint-icon"><img src="google-tasks.svg" width="35" height="35" alt=""></span><span>Google Tasks</span></div></div></section>
+<section class="tb-card tb-connection" aria-labelledby="account"><div class="tb-card-heading"><h2 id="account">Google account</h2><span class="tb-status"><span class="tb-status-dot" aria-hidden="true"></span><span id="status" role="status">…</span></span></div><p class="tb-connection-hint" id="connection-hint"></p><div class="tb-sync"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v4l3 2"/></svg><span id="sync"></span></div><p class="tb-error" id="error" role="alert" hidden></p>
+<div class="tb-actions"><button class="tb-button tb-button-primary" id="connect" disabled>Connect Google account</button><button class="tb-button tb-button-secondary" id="refresh" disabled>Synchronize now</button></div><p class="tb-login"><a class="tb-button tb-button-primary" id="login" target="_blank" rel="noopener noreferrer" hidden>Open Google to grant access</a></p>
+<p class="tb-disclosure"><span id="disclosure-before"></span><a id="privacy" href="https://taskbridge.rputter.nl/privacy" target="_blank" rel="noopener noreferrer">Privacy policy</a><span id="disclosure-between"></span><a id="support" href="https://taskbridge.rputter.nl/support" target="_blank" rel="noopener noreferrer">Support</a><span id="disclosure-after"></span></p><div class="tb-disconnect-row"><button class="tb-disconnect" id="disconnect" disabled>Disconnect</button></div></section>
+<section class="tb-features" aria-label="Flows &amp; Google Tasks"><article><span class="tb-feature-symbol" aria-hidden="true">↗</span><h2 id="routine-title">Routines become tasks</h2><p id="routine-description">Let a Flow prepare a task when something needs doing.</p></article><article><span class="tb-feature-symbol tb-feature-check" aria-hidden="true">✓</span><h2 id="tasks-title">Tick it off in Tasks</h2><p id="tasks-description">Complete tasks in Google Tasks and let Homey respond to the change.</p></article></section>
+<details class="tb-details"><summary id="details-title">How your connection works</summary><p id="account-help"></p><p id="poll-help"></p></details><footer class="tb-footer"><span class="tb-footer-line" aria-hidden="true"></span><p id="community-note">An independent community app for Homey and Google Tasks.</p></footer>
+</main>
 <script>
 function onHomeyReady(Homey) {
   const el=id=>document.getElementById(id);
   const t=key=>Homey.__('settings.'+key);
   for(const id of ['account','privacy','support','connect','login','refresh','disconnect','disclosure-before','disclosure-between','disclosure-after','account-help','poll-help'])el(id).textContent=t(id.replaceAll('-','_'));
+  for(const id of ['product-label','eyebrow','hero-title','hero-description','home-label','routine-title','routine-description','tasks-title','tasks-description','details-title','community-note'])el(id).textContent=t(id.replaceAll('-','_'));
   document.documentElement.lang=t('language');
   const api=(method,path)=>new Promise((resolve,reject)=>Homey.api(method,path,{},(err,result)=>err?reject(err):resolve(result)));
   let busy=false;
   async function render(){
     const s=await api('GET','/status');
-    el('status').textContent=t(!s.configured?'unavailable':s.pending?'pending':s.reconnectRequired?'reconnect_required':s.connected?'connected':'disconnected');
+    const state=!s.configured?'unavailable':s.pending?'pending':s.reconnectRequired?'reconnect_required':s.connected?'connected':'disconnected';
+    el('app').setAttribute('data-state',state);
+    el('status').textContent=t(state);
+    el('connection-hint').textContent=t(state+'_hint');
     el('sync').textContent=s.lastSync?t('last_sync')+new Date(s.lastSync).toLocaleString(document.documentElement.lang):t('no_sync');
     el('error').textContent=s.error||'';
+    el('error').hidden=!s.error;
+    el('connect').textContent=t(s.connected?'change_account':'connect');
+    el('connect').className='tb-button '+(s.connected?'tb-button-secondary':'tb-button-primary');
+    el('refresh').className='tb-button '+(s.connected?'tb-button-primary':'tb-button-secondary');
     el('connect').disabled=busy||!s.configured||s.pending;
     el('refresh').disabled=busy||!s.connected||s.pending;
     el('disconnect').disabled=busy||(!(s.hasCredentials??s.connected)&&!s.pending);
@@ -31,7 +40,7 @@ function onHomeyReady(Homey) {
   async function run(fn){busy=true;for(const id of ['connect','refresh','disconnect'])el(id).disabled=true;
     let failure;
     try{await fn();}catch(e){failure=e.message||t('failed');}
-    finally{busy=false;await render().catch(()=>{});if(failure)el('error').textContent=failure;}
+    finally{busy=false;await render().catch(()=>{});if(failure){el('error').textContent=failure;el('error').hidden=false;}}
   }
   el('connect').onclick=()=>run(async()=>{const {url}=await api('POST','/connect'); const trusted=new URL(url);if(trusted.origin!=='https://callback.athom.com'||trusted.username||trusted.password)throw Error(Homey.__('errors.login_link'));el('login').href=url;el('login').hidden=false;});
   el('refresh').onclick=()=>run(()=>api('POST','/sync'));

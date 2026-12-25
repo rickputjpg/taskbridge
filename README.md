@@ -1,6 +1,6 @@
 # Task Bridge — Homey Pro + Google Tasks
 
-Releasekandidaat 0.1.2 staat als Draft (build 2) in het Homey-ontwikkelaarsportaal. Google beoordeelt de Tasks-toegang; er is geen Test- of Live-release uitgebracht. Onafhankelijke community-integratie van Rick Putter, niet uitgegeven door Google of Athom.
+Releasekandidaat 0.1.3 heeft een vernieuwd brug-en-vinkje, een expliciete Google Tasks-identiteit en opnieuw ontworpen instellingen. Google beoordeelt de Tasks-toegang; er is geen Test- of Live-release uitgebracht. Onafhankelijke community-integratie van Rick Putter, niet uitgegeven door Google of Athom. Ontwerp en beeldherkomst: [docs/brand/README.md](docs/brand/README.md).
 
 ## Gebruik
 
@@ -44,7 +44,7 @@ Dit voert tests, Homey-validatie en een pakketcontrole uit en maakt een nieuwe l
 
 Met npm run release:package wordt de reeds gebouwde kandidaat nogmaals gecontroleerd en lokaal als .tgz met een SHA-256-bestandsrapport opgeslagen. Dit archief bevat geen env.json. Ook dit commando uploadt niets.
 
-Zie docs/RELEASE-CHECKLIST.md voor blokkades en acceptatietests en docs/ATHOM-REVIEW.md voor de reviewer-instructies. README.txt en README.nl.txt zijn de korte winkelteksten; dit Markdown-bestand is voor ontwikkelaars.
+Zie docs/RELEASE-CHECKLIST.md voor blokkades en acceptatietests en docs/ATHOM-REVIEW.md voor de reviewer-instructies. README.txt en README.nl.txt zijn de korte App Store-teksten; dit Markdown-bestand is voor ontwikkelaars.
 
 ## Contact en documentatie
 
@@ -55,4 +55,4 @@ Zie docs/RELEASE-CHECKLIST.md voor blokkades en acceptatietests en docs/ATHOM-RE
 - Homey-richtlijnen: https://apps.developer.homey.app/app-store/guidelines
 - Google Tasks API: https://developers.google.com/workspace/tasks/reference/rest
 
-Het project staat in de privérepository https://github.com/rickputjpg/taskbridge voor ontwikkeling op desktop en laptop. De broncode is niet openbaar gepubliceerd en er is geen opensourcelicentie gekozen. Maak de repository niet openbaar als onderdeel van de winkelvoorbereiding.
+Het project staat in de privérepository https://github.com/rickputjpg/taskbridge voor ontwikkeling op desktop en laptop. De broncode is niet openbaar gepubliceerd en er is geen opensourcelicentie gekozen. Maak de repository niet openbaar als onderdeel van de App Store-voorbereiding.
