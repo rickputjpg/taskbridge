@@ -9,7 +9,8 @@ for(const language of ['en','nl'])test(`settings render and disconnect correctly
   const dictionary=require('../locales/'+language+'.json');
   const nodes=Object.fromEntries([...html.matchAll(/id="([^"]+)"/g)].map(([,id])=>[id,{textContent:'',disabled:false,hidden:false,removeAttribute(name){delete this[name];}}]));
   let state={configured:true,connected:true,pending:false,lastSync:'2026-12-24T12:00:00Z'};
-  const context={document:{getElementById:id=>nodes[id],documentElement:{}},URL,Date,setInterval:()=>{}};
+  let refreshPage;
+  const context={document:{getElementById:id=>nodes[id],documentElement:{}},URL,Date,setInterval:fn=>{refreshPage=fn;}};
   vm.createContext(context);vm.runInContext(script,context);
   context.onHomeyReady({__:key=>key.split('.').reduce((value,k)=>value[k],dictionary),ready:()=>{},api:(method,url,body,done)=>{
     if(url==='/disconnect')state={configured:true,connected:false,pending:false,lastSync:null};
@@ -20,6 +21,11 @@ for(const language of ['en','nl'])test(`settings render and disconnect correctly
   assert.equal(context.document.documentElement.lang,language);
   assert.equal(nodes.connect.textContent,dictionary.settings.connect);
   assert.equal(nodes.refresh.disabled,false);
+  state={...state,connected:false,hasCredentials:true,reconnectRequired:true,error:dictionary.errors.revoked};
+  refreshPage();await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(nodes.status.textContent,dictionary.settings.reconnect_required);
+  assert.equal(nodes.error.textContent,dictionary.errors.revoked);
+  assert.equal(nodes.refresh.disabled,true);assert.equal(nodes.connect.disabled,false);assert.equal(nodes.disconnect.disabled,false);
   nodes.login.href='https://callback.athom.com/oauth2/';nodes.login.hidden=false;
   await nodes.disconnect.onclick();
   assert.equal(nodes.status.textContent,dictionary.settings.disconnected);

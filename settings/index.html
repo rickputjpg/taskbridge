@@ -20,12 +20,12 @@ function onHomeyReady(Homey) {
   let busy=false;
   async function render(){
     const s=await api('GET','/status');
-    el('status').textContent=t(!s.configured?'unavailable':s.pending?'pending':s.connected?'connected':'disconnected');
+    el('status').textContent=t(!s.configured?'unavailable':s.pending?'pending':s.reconnectRequired?'reconnect_required':s.connected?'connected':'disconnected');
     el('sync').textContent=s.lastSync?t('last_sync')+new Date(s.lastSync).toLocaleString(document.documentElement.lang):t('no_sync');
     el('error').textContent=s.error||'';
     el('connect').disabled=busy||!s.configured||s.pending;
     el('refresh').disabled=busy||!s.connected||s.pending;
-    el('disconnect').disabled=busy||(!s.connected&&!s.pending);
+    el('disconnect').disabled=busy||(!(s.hasCredentials??s.connected)&&!s.pending);
     if(!s.pending){el('login').hidden=true;el('login').removeAttribute('href');}
   }
   async function run(fn){busy=true;for(const id of ['connect','refresh','disconnect'])el(id).disabled=true;

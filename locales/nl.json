@@ -14,6 +14,7 @@
     "unavailable": "Aanmelden is nog niet beschikbaar in deze appversie.",
     "pending": "Wacht op toestemming bij Google…",
     "connected": "Verbonden",
+    "reconnect_required": "Google-account opnieuw koppelen nodig",
     "disconnected": "Niet verbonden",
     "last_sync": "Laatste synchronisatie: ",
     "no_sync": "Nog niet gesynchroniseerd",

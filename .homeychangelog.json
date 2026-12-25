@@ -2,5 +2,9 @@
   "0.1.1": {
     "en": "First test release: connect Google Tasks to your Flows, prepare tasks without duplicates, and respond to task changes. Includes Dutch and English settings.",
     "nl": "Eerste testversie: koppel Google Tasks aan je Flows, zet taken klaar zonder duplicaten en reageer op taakwijzigingen. Met Nederlandse en Engelse instellingen."
+  },
+  "0.1.2": {
+    "en": "Clearly shows when your Google account needs reconnecting after access is revoked. Remembers this after a restart and prevents repeated failed requests.",
+    "nl": "Toont duidelijk wanneer je Google-account opnieuw moet worden gekoppeld na ingetrokken toegang. Onthoudt dit na een herstart en voorkomt herhaalde mislukte aanvragen."
   }
 }

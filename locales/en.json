@@ -14,6 +14,7 @@
     "unavailable": "Sign-in is not available in this app version yet.",
     "pending": "Waiting for permission from Google…",
     "connected": "Connected",
+    "reconnect_required": "Reconnect your Google account",
     "disconnected": "Not connected",
     "last_sync": "Last synchronization: ",
     "no_sync": "Not synchronized yet",

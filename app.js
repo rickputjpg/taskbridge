@@ -8,6 +8,7 @@ module.exports=class TaskBridge extends Homey.App {
   async onInit() {
     this.token=this.homey.settings.get('google_token')||null;
     this.snapshot=this.homey.settings.get('task_snapshot')||null;
+    this.reconnectRequired=this.homey.settings.get('google_reconnect_required')===true;
     this.generation=0; this.lastSync=null; this.lastError=null; this.pending=false;
     this.google=new GoogleTasks({
       clientId:Homey.env.GOOGLE_CLIENT_ID,clientSecret:Homey.env.GOOGLE_CLIENT_SECRET,
@@ -20,7 +21,12 @@ module.exports=class TaskBridge extends Homey.App {
   }
   async onUninit(){ this.generation++; this.authSession?.cancel(); if(this.timer) this.homey.clearInterval(this.timer); }
   status(){
-    return {configured:!!(Homey.env.GOOGLE_CLIENT_ID&&Homey.env.GOOGLE_CLIENT_SECRET),connected:!!this.token,pending:this.pending,lastSync:this.lastSync,error:this.lastError,pollSeconds:POLL_MS/1000};
+    return {configured:!!(Homey.env.GOOGLE_CLIENT_ID&&Homey.env.GOOGLE_CLIENT_SECRET),connected:!!this.token&&!this.reconnectRequired,hasCredentials:!!this.token,reconnectRequired:!!this.token&&!!this.reconnectRequired,pending:this.pending,lastSync:this.lastSync,error:this.lastError,pollSeconds:POLL_MS/1000};
+  }
+  rememberRevocation(err,generation){
+    if(generation!==this.generation||err?.code!=='invalid_grant'||!this.token)return;
+    if(!this.reconnectRequired){this.reconnectRequired=true;this.homey.settings.set('google_reconnect_required',true);}
+    this.lastError=this.explain(err);
   }
   explain(err) {
     const known={
@@ -49,6 +55,7 @@ module.exports=class TaskBridge extends Homey.App {
         if(generation!==this.generation)return;
         this.homey.settings.set('task_snapshot',null); this.snapshot=null;
         this.homey.settings.set('google_token',token); this.token=token;
+        this.reconnectRequired=false;this.homey.settings.unset('google_reconnect_required');
         this.pending=false; this.lastError=null; this.lastSync=null;
         if(this.polling)await this.polling.catch(()=>{});
         if(generation===this.generation)await this.poll();
@@ -65,13 +72,14 @@ module.exports=class TaskBridge extends Homey.App {
   async disconnect(){
     this.generation++;this.authSession?.cancel();this.pending=false;
     this.token=null;this.snapshot=null;
+    this.reconnectRequired=false;this.homey.settings.unset('google_reconnect_required');
     this.homey.settings.unset('google_token');this.homey.settings.unset('task_snapshot');
     this.lastError=null;this.lastSync=null;
     return this.status();
   }
   async poll() {
     if(this.polling)return this.polling;
-    if(!this.token)return this.status();
+    if(!this.token||this.reconnectRequired)return this.status();
     // Suspend polling during OAuth to avoid mixing account snapshots.
     if(this.pending)return this.status();
     const generation=this.generation;
@@ -96,12 +104,12 @@ module.exports=class TaskBridge extends Homey.App {
           catch { this.error('A task Flow trigger could not be delivered.'); }
         }
         return this.status();
-      }catch(err){if(generation===this.generation)this.lastError=this.explain(err);throw new Error(this.explain(err));}
+      }catch(err){this.rememberRevocation(err,generation);if(generation===this.generation)this.lastError=this.explain(err);throw new Error(this.explain(err));}
     })().finally(()=>{this.polling=null;});
     return this.polling;
   }
   registerCards(){
-    const safe=fn=>async(...args)=>{try{return await fn(...args);}catch(err){throw new Error(this.explain(err));}};
+    const safe=fn=>async(...args)=>{const generation=this.generation;try{if(this.reconnectRequired)throw {code:'invalid_grant'};return await fn(...args);}catch(err){this.rememberRevocation(err,generation);throw new Error(this.explain(err));}};
     const filter=(items,query)=>items.filter(k=>k.name.toLowerCase().includes(String(query||'').toLowerCase()));
     const lists=async q=>filter((await this.google.listLists()).map(l=>({id:l.id,name:l.title||'(untitled)'})),q);
     const tasks=async(q,args)=>args.list?.id?filter((await this.google.listTasks(args.list.id)).map(t=>({id:t.id,listId:args.list.id,name:t.title||'(untitled)',description:t.status==='completed'?'✓':'○'})),q):[];
@@ -134,7 +142,7 @@ module.exports=class TaskBridge extends Homey.App {
       const c=this.homey.flow.getActionCard(id);
       if(id!=='complete_by_id')listArg(c);
       if(['complete_task','reopen_task','delete_task'].includes(id))taskArg(c);
-      c.registerRunListener(async args=>{try{await run(args);return true;}catch(err){throw new Error(this.explain(err));}});
+      c.registerRunListener(safe(async args=>{await run(args);return true;}));
     }
   }
   async ensureOpenTask(list,title){

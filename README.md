@@ -1,6 +1,6 @@
 # Task Bridge — Homey Pro + Google Tasks
 
-Releasekandidaat 0.1.1 staat als Draft (build 1) in het Homey-ontwikkelaarsportaal. Google beoordeelt de Tasks-toegang; er is geen Test- of Live-release uitgebracht. Onafhankelijke community-integratie van Rick Putter, niet uitgegeven door Google of Athom.
+Releasekandidaat 0.1.2 staat als Draft (build 2) in het Homey-ontwikkelaarsportaal. Google beoordeelt de Tasks-toegang; er is geen Test- of Live-release uitgebracht. Onafhankelijke community-integratie van Rick Putter, niet uitgegeven door Google of Athom.
 
 ## Gebruik
 
@@ -16,6 +16,7 @@ De app biedt 4 triggers, 2 voorwaarden en 7 acties. Taken kunnen worden aangemaa
 - Acties die zelf taken wijzigen kunnen bij de volgende controle ook triggers veroorzaken. Voorkom ongewenste lussen in je Flows.
 - Een datumtag bevat alleen de datum. Herhalende taken en wijzigingen die uitsluitend in de Google-interface bestaan worden niet als aparte functies beheerd.
 - Tokens en een momentopname van taken staan in Homey-appinstellingen. Ontkoppelen wist die lokale appgegevens, maar niet kopieën in Flows of back-ups. Google-toestemming kan afzonderlijk worden ingetrokken in het Google-account.
+- Na vastgestelde ingetrokken Google-toegang toont de app dat opnieuw koppelen nodig is, ook na een herstart. Ze stopt dan met herhaalde mislukte aanvragen. Opnieuw koppelen of de lokale verbinding wissen blijft beschikbaar.
 
 ## Ontwikkelen
 
