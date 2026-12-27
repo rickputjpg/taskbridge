@@ -1,63 +1,96 @@
-# Task Bridge — Homey Pro + Google Tasks
+<p align="center"><img src="docs/brand/logo-preview.png" alt="Task Bridge-logo: een brug met een vinkje" width="96"></p>
 
-Releasekandidaat 0.1.3 heeft een vernieuwd brug-en-vinkje, een expliciete Google Tasks-identiteit en opnieuw ontworpen instellingen. Google beoordeelt de Tasks-toegang; er is geen Test- of Live-release uitgebracht. Onafhankelijke community-integratie van Rick Putter, niet uitgegeven door Google of Athom. Ontwerp en beeldherkomst: [docs/brand/README.md](docs/brand/README.md).
+# Task Bridge — Google Tasks voor Homey Pro
 
-## Gebruik
+**De brug tussen je slimme huis en je takenlijst.** Laat Homey Flows taken klaarzetten in Google Tasks, vink ze zelf af en gebruik taakwijzigingen in je automatiseringen.
 
-Open de instellingen van Task Bridge, koppel je Google-account en geef toegang tot Google Tasks. Kies daarna je takenlijst in de Flow-kaarten. Eindgebruikers hoeven geen Cloud-project, clientgegevens of eigen server in te stellen.
+[Website](https://taskbridge.rputter.nl/) · [Voorbeeldflows](docs/VOORBEELDFLOWS.md) · [Support](https://taskbridge.rputter.nl/support) · [Alle apps van Rick](https://apps.rputter.nl/)
 
-De app biedt 4 triggers, 2 voorwaarden en 7 acties. Taken kunnen worden aangemaakt, voltooid, heropend en verwijderd. De actie ‘Taak klaarzetten zonder duplicaat’ laat een open taak met dezelfde titel staan, heropent anders één voltooide match, of maakt een taak aan. Spaties aan het begin en einde van de ingevoerde titel worden verwijderd; de verdere vergelijking is exact en hoofdlettergevoelig. Bestaande dubbele taken worden niet samengevoegd.
+![Een blauwe brug verbindt een huisje met Google Tasks](assets/images/store-large.png)
+
+## Beschikbaarheid en voortgang
+
+Task Bridge wordt voorbereid voor de **Homey App Store** en is nog niet openbaar beschikbaar om te installeren. De broncode in deze repository kun je wel bekijken.
+
+| Onderdeel | Laatst vastgelegde stand |
+| --- | --- |
+| Releasekandidaat | **0.1.3** met vernieuwd bruglogo, App Store-afbeeldingen en NL/EN-instellingen |
+| Homey App Store | Draft build 3; nog geen openbare Test- of Live-release |
+| Google OAuth | Branding goedgekeurd; beoordeling van Google Tasks-toegang aangevraagd, nog geen goedkeuring vastgelegd |
+| Controles | 35 automatische tests geslaagd; Homey-validatie op publicatieniveau geslaagd |
+| Hardware | Getest op een aparte installatie op Homey Pro Early 2023; zie [testdekking en beperkingen](docs/RELEASE-CHECKLIST.md) |
+| Website | Vernieuwd met uitleg, veelgestelde vragen en verwijzing naar Flow Studio |
+| Gepland | Duits en Frans voor een toekomstige versie; nu Nederlands en Engels |
+
+Openbare broncode is geen aankondiging dat de app al door Google of Athom is goedgekeurd. De status hierboven is het laatst gedocumenteerde resultaat, geen live koppeling met de beoordelingsportalen. Zie het [publicatieplan](PUBLICATIEPLAN.md).
+
+## Wat kun je ermee?
+
+- Taken aanmaken, met of zonder notities, afvinken, heropenen en verwijderen.
+- **Taak klaarzetten zonder duplicaat:** een open taak met dezelfde titel behouden, één voltooide match heropenen of een nieuwe taak maken.
+- Een Flow starten als een taak wordt aangemaakt, gewijzigd, voltooid of heropend.
+- Controleren of een lijst openstaande taken heeft of een geselecteerde taak voltooid is.
+- Eén Google-account koppelen en meerdere takenlijsten gebruiken.
+
+De app biedt **4 triggers, 2 voorwaarden en 7 acties**. Je koppelt je account in de appinstellingen en kiest daarna de lijst in de Flow-kaarten. Eindgebruikers hoeven geen eigen Google Cloud-project, clientgegevens of server in te stellen.
 
 ## Voorbeeldflows
 
-Zie [zes voorbeeldflows](docs/VOORBEELDFLOWS.md) om dagelijkse taken en afvaltaken klaar te zetten, via Homey aan openstaande taken te herinneren en op taakwijzigingen of een lage batterij te reageren. Elk voorbeeld bevat de Als-, En- en Dan-kaarten met concrete invulling.
+De [zes voorbeelden met Als / En / Dan](docs/VOORBEELDFLOWS.md) laten zien hoe je:
 
-## Grenzen
+1. Iedere ochtend een huishoudelijke taak klaarzet.
+2. Met een afvalkalender een taak voor de bak aanmaakt.
+3. Op een vast tijdstip een Homey-pushmelding stuurt als een specifieke taak nog openstaat.
+4. Aan openstaande taken in een lijst herinnert.
+5. Reageert op het afvinken van een taak in Google Tasks.
+6. Een vervangtaak klaarzet bij een lage batterij van een apparaat.
 
-- Eén Google-account per installatie, meerdere takenlijsten; alleen Homey Pro, geen Homey Cloud of dashboardwidget.
-- Controle ongeveer iedere minuut, geen realtime push. Veranderingen tussen controles kunnen worden gemist. Verwijderingen zijn geen Flow-trigger.
-- De eerste geslaagde synchronisatie importeert bestaande taken zonder Flows te starten. Een mislukte scan vervangt de vorige momentopname niet.
-- Acties die zelf taken wijzigen kunnen bij de volgende controle ook triggers veroorzaken. Voorkom ongewenste lussen in je Flows.
-- Een herinnering met een tijdstip in Google Tasks instellen of uitlezen via een Flow is niet mogelijk. De Google Tasks-API bewaart bij `due` alleen de datum en verwijdert het tijdgedeelte. Een Flow kan wel op een gekozen tijdstip een taak klaarzetten of via Homey een pushmelding sturen; dit stelt geen Google Tasks-herinnering in. Zie de [officiële API-documentatie](https://developers.google.com/workspace/tasks/reference/rest/v1/tasks#Task).
-- Een datumtag bevat alleen de datum. Herhalende taken en wijzigingen die uitsluitend in de Google-interface bestaan worden niet als aparte functies beheerd.
-- Tokens en een momentopname van taken staan in Homey-appinstellingen. Ontkoppelen wist die lokale appgegevens, maar niet kopieën in Flows of back-ups. Google-toestemming kan afzonderlijk worden ingetrokken in het Google-account.
-- Na vastgestelde ingetrokken Google-toegang toont de app dat opnieuw koppelen nodig is, ook na een herstart. Ze stopt dan met herhaalde mislukte aanvragen. Opnieuw koppelen of de lokale verbinding wissen blijft beschikbaar.
+## Websites en andere projecten
 
-## Ontwikkelen
+| Project | Wat vind je er? | Link |
+| --- | --- | --- |
+| Apps van Rick Putter | Overzicht van mijn apps en projecten | [apps.rputter.nl](https://apps.rputter.nl/) |
+| Task Bridge | Google Tasks koppelen aan Homey Pro Flows | [taskbridge.rputter.nl](https://taskbridge.rputter.nl/) |
+| Flow Studio voor Homey | Een aparte Android-app in ontwikkeling voor Homey Pro Advanced Flows | [flowstudio.rputter.nl](https://flowstudio.rputter.nl/) |
+| GitHub | Mijn GitHub-profiel | [rickputjpg](https://github.com/rickputjpg) |
 
-Op een tweede computer verderwerken? Zie [LAPTOP.md](LAPTOP.md) voor klonen, Codex, synchroniseren en lokale configuratie.
+Flow Studio is geen vereiste voor Task Bridge. Er is nog geen openbare Google Play-downloadlink vastgelegd; de Flow Studio-website geeft meer informatie.
 
-Node.js 24 of nieuwer is vereist voor de vastgezette Homey CLI 4.8.0. De app heeft geen npm-runtimeafhankelijkheden. De opgegeven minimumfirmware is 12.9.0; fysieke tests zijn tot nu toe uitgevoerd op Homey Pro Early 2023 met firmware 13.7.
+## Doneer een kopje koffie
 
-    npm ci
-    npm test
-    npm run validate
-    npm run release:check
+Vind je mijn projecten handig en wil je de ontwikkeling steunen? Een vrijwillige bijdrage via PayPal wordt gewaardeerd.
 
-Gebruik voor een eigen ontwikkelproject een lokaal, genegeerd env.json op basis van env.example.json. De standaard callback is de Athom-callback; met GOOGLE_REDIRECT_URI kan de toegestane eigen callback worden geselecteerd. Productiegegevens staan buiten deze repository en worden niet weergegeven of opgenomen in bronarchieven.
+<a href="https://paypal.me/rickputter"><img src="docs/brand/donate-coffee.svg" alt="Doneer een kopje koffie via PayPal" width="272" height="48"></a>
 
-    npm run homey:login
-    npm run homey:run
+Een donatie is vrijwillig en geeft geen extra functies, voorrang of gegarandeerde ondersteuning.
 
-Installeer een gewijzigde app niet zonder nadenken over bestaande Flows en de gekoppelde OAuth-client. De werkende huishoudelijke installatie gebruikt nog de ontwikkelclient. Productietests gebruiken de aparte app nl.rickputter.taskbridge.productiontest. Een andere OAuth-client vereist opnieuw koppelen; vervang de huidige gebruikersconfiguratie niet stilzwijgend.
+## Grenzen en privacy
 
-## Releasevoorbereiding
+- **Homey Pro vereist.** Geen Homey Cloud-app of dashboardwidget.
+- Wijzigingen worden ongeveer iedere minuut gecontroleerd. Dit is geen realtime push; snelle tussenliggende wijzigingen kunnen worden gemist. Verwijderingen zijn geen Flow-trigger.
+- De eerste geslaagde synchronisatie leest bestaande taken in zonder Flows te starten. Een mislukte scan vervangt de vorige momentopname niet.
+- **Een Google Tasks-herinnering met tijd instellen of uitlezen via een Flow kan niet.** De Tasks-API bewaart bij due alleen de datum. Een tijdgestuurde Flow kan wel een taak klaarzetten of een Homey-pushmelding sturen. [Google Tasks API](https://developers.google.com/workspace/tasks/reference/rest/v1/tasks#Task)
+- De huidige aanmaakkaarten stellen geen datum of herinneringstijd in. Een datumtag bevat alleen de datum; Google-herhalingsschema's worden niet beheerd.
+- Duplicaatpreventie vergelijkt titels exact en hoofdlettergevoelig, na verwijderen van spaties rond de invoer. Bestaande dubbele taken worden niet samengevoegd.
+- Acties kunnen bij de volgende controle ook triggers veroorzaken: voorkom lussen in je Flows.
+- Tokens en een momentopname van taken staan in Homey-appinstellingen. Ontkoppelen wist die lokale appgegevens, niet kopieën in Flows of back-ups. Je kunt Google-toestemming afzonderlijk intrekken.
+- Na vastgestelde ingetrokken toegang vraagt de app om opnieuw koppelen en stopt ze herhaalde mislukte aanvragen. Opnieuw koppelen of de lokale verbinding wissen blijft mogelijk.
 
-    npm run release:prepare
+Lees de [privacyverklaring](https://taskbridge.rputter.nl/privacy) voor de gegevensstroom en betrokken diensten.
 
-Dit voert tests, Homey-validatie en een pakketcontrole uit en maakt een nieuwe lokale kandidaat in de naastgelegen map TaskBridge-release/<versie>. Bestaande kandidaten worden niet overschreven. De kandidaat krijgt productie-env.json uit TaskBridge-secrets; deze vertrouwelijke map blijft buiten Git. Homey CLI behandelt Homey.env afzonderlijk; env.json hoort niet in het appbronarchief. Het commando installeert, uploadt of publiceert niets.
+## Documentatie en ontwikkeling
 
-Met npm run release:package wordt de reeds gebouwde kandidaat nogmaals gecontroleerd en lokaal als .tgz met een SHA-256-bestandsrapport opgeslagen. Dit archief bevat geen env.json. Ook dit commando uploadt niets.
+- [Ontwikkelen en releasevoorbereiding](docs/DEVELOPMENT.md)
+- [Werken op desktop en laptop](LAPTOP.md)
+- [Publicatieplan](PUBLICATIEPLAN.md) en [releasechecklist](docs/RELEASE-CHECKLIST.md)
+- [Reviewer-instructies](docs/ATHOM-REVIEW.md)
+- [Ontwerp, beeldherkomst en generatieprompt](docs/brand/README.md)
+- [Website en publicatie](docs/WEBSITE.md)
 
-Zie docs/RELEASE-CHECKLIST.md voor blokkades en acceptatietests en docs/ATHOM-REVIEW.md voor de reviewer-instructies. README.txt en README.nl.txt zijn de korte App Store-teksten; dit Markdown-bestand is voor ontwikkelaars.
+Credentials, tokens, lokale configuratie en back-ups horen niet in Git. Zelf installeren vanuit de bron is een ontwikkelaarsworkflow en vereist een eigen lokale configuratie; het is geen vervanging van de toekomstige App Store-installatie.
 
-## Contact en documentatie
+## Contact
 
-- Website: https://taskbridge.rputter.nl
-- Privacy: https://taskbridge.rputter.nl/privacy
-- Support: https://taskbridge.rputter.nl/support
-- Contact: rickputter1991@gmail.com
-- Homey-richtlijnen: https://apps.developer.homey.app/app-store/guidelines
-- Google Tasks API: https://developers.google.com/workspace/tasks/reference/rest
+Vragen of een probleem melden? Zie [support](https://taskbridge.rputter.nl/support) of mail [rickputter1991@gmail.com](mailto:rickputter1991@gmail.com). Deel geen wachtwoorden, tokens, client secrets of onnodige persoonlijke taakinhoud.
 
-Het project staat in de privérepository https://github.com/rickputjpg/taskbridge voor ontwikkeling op desktop en laptop. De broncode is niet openbaar gepubliceerd en er is geen opensourcelicentie gekozen. Maak de repository niet openbaar als onderdeel van de App Store-voorbereiding.
+Een onafhankelijk communityproject van **Rick Putter**, niet uitgegeven door Google of Athom. Google Tasks en Homey zijn merken van hun respectieve eigenaren. Er is nog geen opensourcelicentie gekozen; openbaar inzien betekent niet dat automatisch een gebruiks- of herdistributielicentie wordt verleend.
