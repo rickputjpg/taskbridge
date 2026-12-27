@@ -1,29 +1,29 @@
-# Ontwikkelen
+# Development
 
-Node.js 24 of nieuwer is vereist. De Homey CLI is vastgezet in package-lock.json; de app heeft geen npm-runtimeafhankelijkheden.
+Node.js 24 or newer is required. The Homey CLI is pinned in package-lock.json; the app has no npm runtime dependencies.
 
     npm ci
     npm test
     npm run validate
     npm run release:check
 
-De unit-tests gebruiken fictieve gegevens en hebben geen Homey- of Google-credentials nodig. De pakketcontrole controleert dat alleen toegestane appbestanden worden verspreid.
+Unit tests use synthetic data and do not require Homey or Google credentials. The package check allows only reviewed application files in the distribution.
 
-## Een eigen ontwikkelinstallatie
+## Your own development installation
 
-Maak voor een eigen ontwikkelproject een lokaal env.json op basis van [env.example.json](../env.example.json). Vul uitsluitend je eigen OAuth-client in en houd het bestand buiten Git. GOOGLE_REDIRECT_URI is optioneel; zonder deze instelling gebruikt de app de Athom-callback. Lees de [Homey OAuth-documentatie](https://apps.developer.homey.app/cloud/oauth2) voor de registratie.
+Create a local env.json based on [env.example.json](../env.example.json). Use your own OAuth client and keep the file out of Git. GOOGLE_REDIRECT_URI is optional; the default is the Athom callback. See the [Homey OAuth documentation](https://apps.developer.homey.app/cloud/oauth2).
 
-Test uitsluitend op een eigen aparte testapp. De standaard app-ID in de bron kan bij een bestaande installatie horen. Een installatie kan die app vervangen; wijzig de testidentiteit bewust en controleer je doel voordat je installeert. Een andere OAuth-client vereist opnieuw koppelen.
+Test only on a separate app. The default source app ID may match an existing installation. Installing can replace that app: deliberately choose a test identity and verify your target first. Changing OAuth clients requires reconnecting.
 
-De npm-scripts homey:login en homey:run zijn ontwikkelcommando's. Start ze alleen als je de juiste app-identiteit en Homey hebt gecontroleerd. De openbare repository bevat geen productieconfiguratie, persoonlijke hardwarehelpers, beheerlogs of interne releasebestanden.
+The homey:login and homey:run npm scripts are developer commands. Use them only after checking the app identity and Homey. This public repository contains no production configuration, personal hardware helpers, operational logs, or internal release files. Personal release helpers are not distributed.
 
-## Bijdragen en documentatie
+## Documentation and contributions
 
-- [Desktop en laptop](../LAPTOP.md)
-- [Voorbeeldflows](VOORBEELDFLOWS.md)
-- [Testdekking](TESTING.md)
-- [Publicatie en toekomstige functies](ROADMAP.md)
+- [Working across computers](../LAPTOP.md)
+- [Example Flows](FLOW-EXAMPLES.md)
+- [Test coverage](TESTING.md)
+- [Roadmap](ROADMAP.md)
 
-README.txt en README.nl.txt zijn de korte App Store-teksten. De website/ en callback/ bevatten de publieke website en OAuth-callbackimplementatie; credentials horen daar niet in. Raadpleeg de eventuele licentiebestanden voor gebruiksvoorwaarden.
+README.txt and README.nl.txt are the English and Dutch App Store texts. website/ and callback/ contain the public website and OAuth callback implementation; neither should contain credentials.
 
-Persoonlijke releasehelpers worden niet verspreid. De publieke controles hierboven zijn voldoende om wijzigingen lokaal te beoordelen.
+Public GitHub documentation and repository-facing communication should be in English. Application language resources and localized App Store texts retain their intended language. Consult any applicable license files for usage terms.

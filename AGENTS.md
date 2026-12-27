@@ -1,12 +1,13 @@
-# Task Bridge: werkafspraken
+# Task Bridge contributor instructions
 
-- Lees README.md en docs/DEVELOPMENT.md voor de publieke ontwikkelworkflow. Als een lokaal, genegeerd STATUS.md aanwezig is, lees de laatste secties voordat je hardware of publicatie raakt.
-- Controleer bestaande lokale wijzigingen en werk op andere apparaten voordat je bestanden bewerkt. Overschrijf geen gebruikerswerk.
-- Node.js 24 of nieuwer is vereist. Gebruik npm test, npm run validate en npm run release:check voor bronwijzigingen.
-- De standaard app-ID is de hoofdapp-ID. Installeer, herstart of draai de hoofdapp niet als onderdeel van een codecontrole. Gebruik voor geautoriseerde hardwaretests een aparte testapp met een expliciet gecontroleerde ID.
-- Behoud bestaande Flows en huishoudelijke automatiseringen tenzij de gebruiker een concrete wijziging vraagt. Bestaande afvaltaken worden handmatig afgevinkt.
-- Credentials, tokens, env.json, persoonlijke back-ups, apparaat-/accountgegevens en interne beheer- en verificatieverslagen blijven buiten Git. Controleer nieuwe bestanden en histories op gevoelige inhoud voordat ze worden gepubliceerd.
-- Machinegebonden helpers en interne verslagen zijn lokaal beschikbaar wanneer de beheerder die apart heeft toegevoegd. Ze worden niet met deze openbare repository verspreid.
-- Stop geen lopende Homey-CLI of andere gebruikersprocessen om een dependency-installatie af te dwingen. Gebruik bij een vergrendelde dependency zo nodig een gescheiden controlemap.
-- Voer geen App Store-uitrol uit zonder concrete opdracht. Controleer de actuele Google- en Athom-beoordeling voordat je uitrol voorbereidt.
-- De repository is op verzoek openbaar; kies geen opensourcelicentie zonder afzonderlijke opdracht.
+- Write public GitHub documentation, repository descriptions, issues, and pull requests in English. Keep application translations in their intended languages. Do not change the public website language merely to translate repository documentation.
+- Read README.md and docs/DEVELOPMENT.md. If a local ignored STATUS.md exists, read its latest entries before touching hardware or releases.
+- Check existing local changes and work from other computers before editing. Do not overwrite user changes.
+- Node.js 24 or newer is required. Run npm test, npm run validate, and npm run release:check for source changes.
+- The default app ID identifies the main app. Do not install, restart, or run it as part of routine code validation. Authorized hardware tests must use a separate test app with a verified identity.
+- Preserve existing Flows and household automations unless the user requests a specific change. Existing waste tasks are completed manually.
+- Keep credentials, tokens, env.json, personal backups, device/account details, and internal operational or verification reports out of Git. Review both new files and history before publication.
+- Machine-specific helpers and private reports may exist locally when supplied separately by the maintainer. They are not distributed with this repository.
+- Do not stop a running Homey CLI or user process to force a dependency installation. Use an isolated dependency-check directory if necessary.
+- Do not release to the App Store without a specific instruction. Check current Google and Athom review status before preparing distribution.
+- The repository is public by request. Do not choose or change a software license without explicit authorization.

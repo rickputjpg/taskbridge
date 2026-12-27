@@ -1,9 +1,9 @@
-# Testdekking
+# Test coverage
 
-Voor kandidaat 0.1.3 zijn 35 automatische tests en Homey-validatie op publicatieniveau geslaagd. Tests dekken onder andere OAuth-sessies, herstel na ingetrokken toestemming, polling, momentopnamen, duplicaatpreventie, ontkoppelen tijdens een lopend verzoek en NL/EN-instellingen.
+Candidate 0.1.3 passed 35 automated tests and Homey publish-level validation. Coverage includes OAuth sessions, recovery after revoked access, polling, snapshots, duplicate prevention, disconnecting during an in-flight request, and Dutch/English settings.
 
-Op een aparte testinstallatie op Homey Pro Early 2023 met firmware 13.7 zijn de 13 Flow-kaarten, taakacties, polling, lijstfiltering, 101-taakpaginering, herstart, vernieuwen van toegang, ontkoppelen en herkoppelen gecontroleerd. De 0.1.3-instellingen zijn in de echte Nederlandse Homey-webinterface gecontroleerd, inclusief donkere hostweergave en synchronisatie.
+A separate test installation on Homey Pro Early 2023 with firmware 13.7 was used to exercise the 13 Flow cards, task actions, polling, list filtering, 101-task pagination, restart, token refresh, disconnecting, and reconnecting. The 0.1.3 settings were checked in the actual Dutch Homey web interface, including its dark-mode host filter and synchronization.
 
-Dit is geen verklaring dat alle apparaten of firmwareversies zijn getest. De gedeclareerde minimumfirmware is 12.9.0; die is niet afzonderlijk op hardware gecontroleerd. Een fysieke mobiele interface, een aparte lichte Homey-sessie en een onafhankelijk tweede apparaat/account zijn nog niet volledig getest. Een tweede Homey is aanvullende testdekking en wordt niet als publicatievoorwaarde gesteld.
+This does not claim coverage of every device or firmware version. The declared minimum firmware is 12.9.0; it has not been separately tested on hardware. A physical mobile interface, a separate light-mode Homey session, and an independent second device/account have not been fully tested. A second Homey is additional coverage, not a publication prerequisite.
 
-Interne meetbestanden, apparaat-ID's, accountgegevens en persoonlijke hardwareverslagen worden niet gepubliceerd. Voer eigen tests uit op aparte testdata en voorkom wijzigingen aan bestaande huishoudelijke automatiseringen.
+Private measurements, device IDs, account details, and personal hardware reports are not published. Use separate test data and preserve existing household automations.

@@ -1,11 +1,11 @@
-# Opschoning van de openbare repository
+# Public repository privacy cleanup
 
-Interne voortgangs- en verificatieverslagen, persoonlijke hardwaretestdocumentatie en machinegebonden beheerhelpers zijn verwijderd uit de openbare bestanden en uit de bereikbare Git-geschiedenis. Algemene broncode, tests, voorbeeldflows, ontwerpbestanden en publieke websites blijven beschikbaar.
+Internal progress and verification reports, personal hardware-test documentation, and machine-specific operational helpers were removed from the public files and reachable Git history. General source code, tests, example Flows, design assets, and public website files remain available.
 
-De publieke ontwikkelhandleiding, testdekking en roadmap bevatten geen persoonlijke apparaat- of accountconfiguratie. Secrets, tokens, lokale configuratie, back-ups en herstelarchieven worden niet gepubliceerd. Bestandsuitsluiting vervangt geen inhoudelijke controle vóór een commit.
+The public development guide, coverage summary, and roadmap contain no personal device or account configuration. Secrets, tokens, local configuration, backups, and recovery archives must not be published. Ignore rules do not replace reviewing content before committing.
 
-## Bestaande klonen bijwerken
+## Updating existing clones
 
-Heb je een kloon van vóór deze opschoning? Bewaar ongepushte wijzigingen apart en kloon de repository opnieuw. Voeg daarna alleen gecontroleerde bestanden toe. Voeg geen oude branches, tags of geschiedenis samen met de nieuwe: daarmee kunnen verwijderde gegevens terugkomen.
+If you cloned the repository before this cleanup, preserve unpushed changes separately and clone it again. Reapply only reviewed files. Do not merge old branches, tags, or history into the new clone: doing so can restore removed data.
 
-Een geschiedeniswijziging kan niet terughalen wat anderen eerder hebben gekloond of gedownload. GitHub kan oude commits tijdelijk via cache of directe commitlinks beschikbaar houden; die vallen buiten de normale branchgeschiedenis. [GitHub-uitleg](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository)
+Rewriting history cannot recall copies that others already cloned or downloaded. GitHub may retain obsolete commits in cached views or direct commit links outside normal branch history. See [GitHub's removal guidance](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository).
