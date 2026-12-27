@@ -11,3 +11,31 @@ backups/
 *.tar.gz
 Thumbs.db
 Desktop.ini
+
+# Private operational records and machine-specific helpers
+/STATUS.md
+/GOOGLE-PRODUCTIE.md
+/GOOGLE-VERIFICATIEDOSSIER.md
+/PUBLICATIEPLAN.md
+/docs/ATHOM-REVIEW.md
+/docs/HARDWARE-0.1.1.md
+/docs/HARDWARE-0.1.2.md
+/docs/RELEASE-CHECKLIST-0.1.1.md
+/docs/RELEASE-CHECKLIST-0.1.2.md
+/docs/RELEASE-CHECKLIST.md
+/docs/STORE-PREVIEW.html
+/docs/WEBSITE.md
+/scripts/dar-flow-check.cjs
+/scripts/hardware-check.cjs
+/scripts/hardware-faults.cjs
+/scripts/hardware-reconnect.cjs
+/scripts/install-test-candidate.cjs
+/scripts/package-release.cjs
+/scripts/prepare-release.cjs
+/scripts/store-preflight.cjs
+/scripts/upload-draft.cjs
+/scripts/verify-draft.cjs
+
+# Local recovery archives and diagnostic output
+*.bundle
+*.log

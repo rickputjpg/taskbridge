@@ -18,11 +18,11 @@ Task Bridge wordt voorbereid voor de **Homey App Store** en is nog niet openbaar
 | Homey App Store | Draft build 3; nog geen openbare Test- of Live-release |
 | Google OAuth | Branding goedgekeurd; beoordeling van Google Tasks-toegang aangevraagd, nog geen goedkeuring vastgelegd |
 | Controles | 35 automatische tests geslaagd; Homey-validatie op publicatieniveau geslaagd |
-| Hardware | Getest op een aparte installatie op Homey Pro Early 2023; zie [testdekking en beperkingen](docs/RELEASE-CHECKLIST.md) |
+| Hardware | Getest op een aparte installatie op Homey Pro Early 2023; zie [testdekking en beperkingen](docs/TESTING.md) |
 | Website | Vernieuwd met uitleg, veelgestelde vragen en verwijzing naar Flow Studio |
 | Gepland | Duits en Frans voor een toekomstige versie; nu Nederlands en Engels |
 
-Openbare broncode is geen aankondiging dat de app al door Google of Athom is goedgekeurd. De status hierboven is het laatst gedocumenteerde resultaat, geen live koppeling met de beoordelingsportalen. Zie het [publicatieplan](PUBLICATIEPLAN.md).
+Openbare broncode is geen aankondiging dat de app al door Google of Athom is goedgekeurd. De status hierboven is het laatst gedocumenteerde resultaat, geen live koppeling met de beoordelingsportalen. Zie het [publicatieplan](docs/ROADMAP.md).
 
 ## Wat kun je ermee?
 
@@ -82,10 +82,8 @@ Lees de [privacyverklaring](https://taskbridge.rputter.nl/privacy) voor de gegev
 
 - [Ontwikkelen en releasevoorbereiding](docs/DEVELOPMENT.md)
 - [Werken op desktop en laptop](LAPTOP.md)
-- [Publicatieplan](PUBLICATIEPLAN.md) en [releasechecklist](docs/RELEASE-CHECKLIST.md)
-- [Reviewer-instructies](docs/ATHOM-REVIEW.md)
+- [Publicatieplan](docs/ROADMAP.md) en [testdekking](docs/TESTING.md)
 - [Ontwerp, beeldherkomst en generatieprompt](docs/brand/README.md)
-- [Website en publicatie](docs/WEBSITE.md)
 
 Credentials, tokens, lokale configuratie en back-ups horen niet in Git. Zelf installeren vanuit de bron is een ontwikkelaarsworkflow en vereist een eigen lokale configuratie; het is geen vervanging van de toekomstige App Store-installatie.
 
@@ -93,4 +91,4 @@ Credentials, tokens, lokale configuratie en back-ups horen niet in Git. Zelf ins
 
 Vragen of een probleem melden? Zie [support](https://taskbridge.rputter.nl/support) of mail [rickputter1991@gmail.com](mailto:rickputter1991@gmail.com). Deel geen wachtwoorden, tokens, client secrets of onnodige persoonlijke taakinhoud.
 
-Een onafhankelijk communityproject van **Rick Putter**, niet uitgegeven door Google of Athom. Google Tasks en Homey zijn merken van hun respectieve eigenaren. Er is nog geen opensourcelicentie gekozen; openbaar inzien betekent niet dat automatisch een gebruiks- of herdistributielicentie wordt verleend.
+Een onafhankelijk communityproject van **Rick Putter**, niet uitgegeven door Google of Athom. Google Tasks en Homey zijn merken van hun respectieve eigenaren.
