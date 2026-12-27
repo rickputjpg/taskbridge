@@ -80,6 +80,12 @@ Read the [privacy policy](https://taskbridge.rputter.nl/privacy) for the data fl
 
 Credentials, tokens, local configuration, and backups must stay out of Git. Installing from source is a developer workflow requiring your own local configuration; it is not the future App Store installation experience.
 
+## Open source and contributions
+
+Task Bridge is open source under the [MIT license](LICENSE). Third-party assets and trademarks retain their own rights; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+Questions, bug reports, and ideas are welcome through [GitHub Issues](https://github.com/rickputjpg/taskbridge/issues). Discuss larger changes in an issue before submitting a pull request with relevant validation.
+
 ## Contact
 
 For questions or problems, visit [support](https://taskbridge.rputter.nl/support) or email [rickputter1991@gmail.com](mailto:rickputter1991@gmail.com). Do not share passwords, tokens, client secrets, or unnecessary personal task data.

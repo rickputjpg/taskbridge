@@ -3,7 +3,7 @@ const fs = require('node:fs/promises');
 const path = require('node:path');
 const HomeyApp = require('homey/lib/App');
 const root = path.resolve(__dirname, '..');
-const allowed = /^(app\.js|api\.js|app\.json|package(?:-lock)?\.json|README(?:\.[a-z]{2})?\.txt|(?:assets|lib|locales|settings)\/.*)$/;
+const allowed = /^(LICENSE|THIRD_PARTY_NOTICES\.md|app\.js|api\.js|app\.json|package(?:-lock)?\.json|README(?:\.[a-z]{2})?\.txt|(?:assets|lib|locales|settings)\/.*)$/;
 
 async function check(directory = root) {
   const entries = await new HomeyApp(directory)._getAppSourceFiles();
@@ -20,7 +20,7 @@ async function check(directory = root) {
     }
     files.push(name);
   }
-  for (const required of ['app.js', 'api.js', 'app.json', 'README.txt', 'README.nl.txt', 'locales/en.json', 'locales/nl.json', 'settings/index.html']) {
+  for (const required of ['LICENSE', 'THIRD_PARTY_NOTICES.md', 'app.js', 'api.js', 'app.json', 'README.txt', 'README.nl.txt', 'locales/en.json', 'locales/nl.json', 'settings/index.html']) {
     if (!files.includes(required)) throw new Error('Missing packaged file: ' + required);
   }
   const app = JSON.parse(await fs.readFile(path.join(directory, 'app.json')));

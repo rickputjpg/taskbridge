@@ -16,5 +16,6 @@
   },
   "devDependencies": {
     "homey": "4.8.0"
-  }
+  },
+  "license": "MIT"
 }
