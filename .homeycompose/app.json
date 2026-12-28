@@ -1,6 +1,6 @@
 {
   "id": "nl.rickputter.taskbridge",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "compatibility": ">=12.9.0",
   "sdk": 3,
   "runtime": "nodejs",
@@ -24,6 +24,10 @@
   },
   "homepage": "https://taskbridge.rputter.nl",
   "support": "https://taskbridge.rputter.nl/support",
+  "source": "https://github.com/rickputjpg/taskbridge",
+  "bugs": {
+    "url": "https://github.com/rickputjpg/taskbridge/issues"
+  },
   "tags": {
     "en": [
       "google tasks",

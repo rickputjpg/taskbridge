@@ -1,4 +1,8 @@
 {
+  "0.1.4": {
+    "en": "Prepares the first App Store release with clearer information about Google Tasks reminder-time limitations, source code and issue links, and MIT license and third-party notices. Task and Flow behavior is unchanged.",
+    "nl": "Bereidt de eerste App Store-release voor met duidelijkere uitleg over beperkingen van Google Tasks-herinneringstijden, links naar broncode en foutmeldingen, en de MIT-licentie en rechtenvermeldingen. De werking van taken en Flows blijft gelijk."
+  },
   "0.1.1": {
     "en": "First test release: connect Google Tasks to your Flows, prepare tasks without duplicates, and respond to task changes. Includes Dutch and English settings.",
     "nl": "Eerste testversie: koppel Google Tasks aan je Flows, zet taken klaar zonder duplicaten en reageer op taakwijzigingen. Met Nederlandse en Engelse instellingen."

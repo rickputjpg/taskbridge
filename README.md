@@ -14,14 +14,14 @@ Task Bridge is being prepared for the **Homey App Store**. It is not yet publicl
 
 | Area | Last documented status |
 | --- | --- |
-| Release candidate | **0.1.3**, with a new bridge logo, App Store artwork, and redesigned settings |
-| Homey App Store | Draft build 3; no public Test or Live release yet |
+| Release candidate | **0.1.4**, with updated store information, source links, and license notices; task and Flow behavior unchanged |
+| Homey App Store | Draft build 4; no public Test or Live release yet |
 | Google OAuth | Branding approved; Google Tasks access review submitted, with no final scope approval recorded |
 | Validation | 35 automated tests and Homey publish-level validation passed |
 | Hardware | Tested on a separate Homey Pro Early 2023 installation; see [coverage and limitations](docs/TESTING.md) |
 | Languages | Dutch and English; German and French are planned for a future release |
 
-This is the last recorded status, not a live feed from the review portals. Public source code does not mean Google or Athom has approved the app. See the [roadmap](docs/ROADMAP.md).
+Status checked on 28 December 2026. A response to Google's verification checklist has been sent; final approval is still pending. This is not a live feed from the review portals. Public source code does not mean Google or Athom has approved the app. See the [roadmap](docs/ROADMAP.md).
 
 ## Features
 
