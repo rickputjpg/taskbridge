@@ -1,4 +1,8 @@
 {
+  "0.1.5": {
+    "en": "Shortens the App Store descriptions in English and Dutch while retaining setup information and the Google Tasks reminder-time limitation. Task and Flow behavior is unchanged.",
+    "nl": "Verkort de Nederlandse en Engelse App Store-teksten met behoud van de koppelinformatie en de beperking rond Google Tasks-herinneringstijden. De werking van taken en Flows blijft gelijk."
+  },
   "0.1.4": {
     "en": "Prepares the first App Store release with clearer information about Google Tasks reminder-time limitations, source code and issue links, and MIT license and third-party notices. Task and Flow behavior is unchanged.",
     "nl": "Bereidt de eerste App Store-release voor met duidelijkere uitleg over beperkingen van Google Tasks-herinneringstijden, links naar broncode en foutmeldingen, en de MIT-licentie en rechtenvermeldingen. De werking van taken en Flows blijft gelijk."

@@ -1,6 +1,6 @@
 # Release roadmap
 
-Task Bridge is being prepared for the Homey App Store. On 28 December 2026, candidate 0.1.4 was uploaded and confirmed as Draft build 4; no public Test or Live release has been made. This candidate includes the reminder-time limitation in the store description, source and issue links, and license notices. Runtime behavior is unchanged.
+Task Bridge is being prepared for the Homey App Store. On 30 December 2026, candidate 0.1.5 was uploaded and confirmed as Draft build 5; no public Test or Live release has been made. This candidate shortens the English and Dutch store descriptions to two paragraphs, retaining the reminder-time limitation. It also retains the source and issue links and license notices from 0.1.4. Runtime behavior is unchanged.
 
 Google branding is approved. The Google Tasks access review remains in progress. A reply to Google's verification checklist was sent on 28 December, including a request to clarify testing for an integration that requires physical Homey Pro hardware. Final scope approval has not been recorded. Athom certification is also required before a Live App Store release. This page is not a live view of either review portal.
 
